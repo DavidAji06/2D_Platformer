@@ -48,10 +48,10 @@ public class SetBoolBehaviour : StateMachineBehaviour
     {
         if (updateOnStateMachine)
         {
-            animator.SetBool(boolName, valueOnExit);
+            animator.SetBool(boolName, valueOnEnter);
         }
-        
-        
+
+
     }
 
     // OnStateMachineExit is called when exiting a state machine via its Exit Node

@@ -29,11 +29,11 @@ public class PlayerController : MonoBehaviour
                     {
                         if (IsRunning)
                         {
-                            return walkSpeed;
+                            return runSpeed;
                         }
                         else
                         {
-                            return runSpeed;
+                            return walkSpeed;
                         }
                     }
                     else
@@ -69,7 +69,7 @@ public class PlayerController : MonoBehaviour
     {
         get
         {
-            return !_isRunning;
+            return _isRunning;
         }
         set
         {

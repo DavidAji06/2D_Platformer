@@ -33,7 +33,7 @@ public class Damageable : MonoBehaviour
         }
         set
         {
-            _health = value;
+            _health = Mathf.Clamp(value, 0, MaxHealth); // stops "Health -10 / 100" in the UI
             healthChanged?.Invoke(_health, MaxHealth);
 
             if (_health <= 0)
@@ -84,7 +84,7 @@ public class Damageable : MonoBehaviour
             animator.SetTrigger(AnimationStrings.hitTrigger);
             LockVelocity = true;
             damageableHit?.Invoke(damage, knockback);
-            CharacterEvents.characterDamaged.Invoke(gameObject, damage);
+            CharacterEvents.characterDamaged?.Invoke(gameObject, damage); // null if no UIManager is listening
 
 
             return true;
@@ -99,7 +99,7 @@ public class Damageable : MonoBehaviour
             int maxHeal = Mathf.Max(MaxHealth - Health, 0); //if health would result in negative, as max health < health then it should heal 0
             int actualHeal = Mathf.Min(maxHeal, healthRestore);
             Health += actualHeal;
-            CharacterEvents.characterHealed(gameObject, actualHeal);
+            CharacterEvents.characterHealed?.Invoke(gameObject, actualHeal);
             return true;
         }
         return false;

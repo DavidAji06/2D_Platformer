@@ -7,6 +7,7 @@ public class Projectile : MonoBehaviour
     public int damage = 15;
     public Vector2 moveSpeed = new Vector2(3f,0);
     public Vector2 knockback = new Vector2(0,0);
+    public float lifetime = 5f; // projectiles that miss are cleaned up instead of flying forever
 
     Rigidbody2D rb;
 
@@ -17,8 +18,9 @@ public class Projectile : MonoBehaviour
 
     void Start()
     {
-        
-        rb.linearVelocity = new Vector2(moveSpeed.x * transform.localScale.x, moveSpeed.y );
+        // use only the sign of the scale so a scaled-up projectile doesn't fly faster
+        rb.linearVelocity = new Vector2(moveSpeed.x * Mathf.Sign(transform.localScale.x), moveSpeed.y );
+        Destroy(gameObject, lifetime);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

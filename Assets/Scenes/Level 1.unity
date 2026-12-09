@@ -22958,10 +22958,6 @@ PrefabInstance:
       propertyPath: 'parallaxLayers.Array.data[3]'
       value: 
       objectReference: {fileID: 1437410418}
-    - target: {fileID: 6414904146639432769, guid: 46264c7f8331bf6428658134f69dbcb7, type: 3}
-      propertyPath: selectedCharacter
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6923947749646100980, guid: 46264c7f8331bf6428658134f69dbcb7, type: 3}
       propertyPath: m_Name
       value: GameManager

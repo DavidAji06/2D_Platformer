@@ -9,6 +9,7 @@ public class HealthBar : MonoBehaviour
 {
     Damageable playerDamageable;
     private bool isInitialized = false;
+    private bool gameOverLoading = false;
 
     public TMP_Text healthBarText;
     public Slider healthSlider;
@@ -75,8 +76,9 @@ public class HealthBar : MonoBehaviour
             timerOnceDead -= Time.deltaTime;
         }
 
-        if (timerOnceDead <= 0)
+        if (timerOnceDead <= 0 && !gameOverLoading)
         {
+            gameOverLoading = true; // otherwise a new load is started every frame until the scene switches
             SceneManager.LoadSceneAsync("Game Over");
             Debug.Log("Death Timer completed");
         }

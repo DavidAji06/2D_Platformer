@@ -18,7 +18,16 @@ public class GameManager : MonoBehaviour
         else
         {
             Debug.Log("[GameManager] Awake - duplicate found, destroying this one. Surviving instance ID: " + Instance.GetInstanceID());
-            Destroy(gameObject);
+            // Only destroy the whole object if GameManager is alone on it (Transform + this).
+            // Otherwise just remove this component, so other scripts on the object (e.g. SceneController) survive.
+            if (GetComponents<Component>().Length <= 2)
+            {
+                Destroy(gameObject);
+            }
+            else
+            {
+                Destroy(this);
+            }
         }
     }
 
