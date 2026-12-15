@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1296844021405966950}
   - component: {fileID: 8617015458681154861}
   - component: {fileID: 4040202931582156887}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: AxeAttack_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,7 +122,7 @@ GameObject:
   - component: {fileID: 6734322698704962747}
   - component: {fileID: 1166822083414963107}
   - component: {fileID: 3037673620280054764}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: AxeAttack_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -371,14 +371,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   castFilter:
     useTriggers: 0
-    useLayerMask: 0
+    useLayerMask: 1
     useDepth: 0
     useOutsideDepth: 0
     useNormalAngle: 0
     useOutsideNormalAngle: 0
     layerMask:
       serializedVersion: 2
-      m_Bits: 0
+      m_Bits: 64
     minDepth: 0
     maxDepth: 0
     minNormalAngle: 0
